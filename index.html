@@ -5,9 +5,9 @@
   <title>EGvillian_yt Client</title>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link type="text/css" rel="stylesheet" href="files.css" />
 </head>
 
@@ -23,21 +23,23 @@
     </header>
 
     <nav class="menu-bar" aria-label="Main menu">
-      <a>File</a>
+      <a href="#" onclick="showPage('home'); return false;">File</a>
       <a>Edit</a>
       <a>View</a>
+      <a href="#" onclick="showPage('websites'); return false;">Websites</a>
       <a>Help</a>
       <a>Info</a>
     </nav>
 
-    <main class="content">
+    <!-- MAIN BUILDS VIEW -->
+    <main class="content" id="home-page">
       <section class="intro">
         <h1>EGvillian_yt Builds</h1>
         <p class="lead">Experimental and work-in-progress builds. Use at your own risk.</p>
         <div class="quick-links">
-          <a class="primary" href="https://github.com/TuffNetwork/TuffX-Plugin/releases/download/1.2.0/TuffX.jar"
+          <a class="primary" href="https://github.com"
             download>Download Y0 Plugin 1.2.0</a>
-          <a href="https://support.google.com/accounts/answer/32050?hl=en&co=GENIE.Platform%3DDesktop">Errors? Try this
+          <a href="https://google.com">Errors? Try this
             first!</a>
         </div>
       </section>
@@ -48,16 +50,14 @@
           <li>Play: <a href="files/1_1UT12/WASM/">1.1UT12 (WASM)</a> | <a href="files/1_1UT12/JS/">1.1UT12 (JS)</a></li>
           <li>Download: <a href="files/1_1UT12/WASM/Tuff_Client_Offline_WASM.html" download>1.1UT12 WASM OFFLINE</a> |
             <a href="files/1_1UT12/JS/Tuff_Client_JS.html" download>1.1UT12 JS OFFLINE</a></li>
-            <li>Latest Release Builds: <a href="https://github.com/TuffNetwork/Tuff-Client-Builds/releases/tag/1.1UT12">Go</a></li>
-
-          </ul>
-
+          <li>Latest Release Builds: <a href="https://github.com">Go</a></li>
+        </ul>
 
         <section class="support">
           <h2>🛠 Support</h2>
           <ul>
-            <li><a href="https://discord.com/invite/7UnXG6bE3b">Report Bugs on Discord</a></li>
-            <li><a href="https://github.com/TuffNetwork/BrickTesting">Host Your Own</a></li>
+            <li><a href="https://discord.com">Report Bugs on Discord</a></li>
+            <li><a href="https://github.com">Host Your Own</a></li>
           </ul>
         </section>
 
@@ -80,27 +80,66 @@
           <h3> Notes</h3>
           <p><strong>Latest Version:</strong> 1.1UT12 — Published on: Nov 19, 2026</p>
           <ul>
-            <li>Lastly edited on: Dec 2, 2026<li>
+            <li>Lastly edited on: Dec 2, 2026</li>
             <li>Recording Studio</li>
-            <li>Fixed Lag and debug<li>
-            <li>Added glowing ores and server discovery<li>
+            <li>Fixed Lag and debug</li>
+            <li>Added glowing ores and server discovery</li>
             <li>Fixed crash for WebGL 1.0</li>
             <li>Added shaders in some of the versions</li>
             <li>Mod packs coming soon</li>
             <li>To communicate with the web site owner email rp37963@southwindsorschools.org</li>
             <li>Play the site owner's server (WSS://smp-bryrewood.eagler.host)</li>
-            <li>Rank Request form for Bryrewood SMP - https://forms.gle/FLQeVpjje7YtREdM9</li>
-            <li>Server Review form for Bryrewood SMP - https://forms.gle/V4xpHbnuwQQjQw1b9</li>
-            <li>Player Suggestions for Bryrewood SMP - https://forms.gle/1LPtkSPXkyYb9qqw7</li>
+            <li>Rank Request form for Bryrewood SMP - https://forms.gle</li>
+            <li>Server Review form for Bryrewood SMP - https://forms.gle</li>
+            <li>Player Suggestions for Bryrewood SMP - https://forms.gle</li>
             <li>Stay tuned because the site owner makes websites for Tuff Client!</li>
             <li>Try RoyalKid_1 (a player) server - (WSS://always-offline.eagler.host)</li>
-
           </ul>
         </aside>
+      </section>
     </main>
 
-    <footer class="status-bar">Status: Active</footer>
+    <!-- WEBSITES VIEW (HIDDEN UNTIL CLICKED) -->
+    <main class="content" id="websites-page" style="display: none;">
+      <section class="intro">
+        <h1>Websites</h1>
+        <p class="lead">Official websites and socials for Bryrewood SMP and EGvillian_yt.</p>
+        <div class="quick-links">
+          <a class="primary" href="#" onclick="showPage('home'); return false;">&larr; Back to Builds</a>
+        </div>
+      </section>
+
+      <section class="builds">
+        <h2>My Websites</h2>
+        <ul>
+          <li><a href="https://rebrand.ly" target="_blank">Bryrewood SMP Website</a></li>
+          <li><a href="https://youtube.com" target="_blank">EGvillian YouTube</a></li>
+          <li><a href="https://instagram.com" target="_blank">EGvillian_yt Instagram</a></li>
+          <li><a href="https://discord.gg" target="_blank">Discord Server</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="status-bar" id="status-bar">Status: Active</footer>
   </div>
+
+  <script>
+    function showPage(page) {
+      const home = document.getElementById('home-page');
+      const websites = document.getElementById('websites-page');
+      const status = document.getElementById('status-bar');
+
+      if (page === 'websites') {
+        home.style.display = 'none';
+        websites.style.display = 'block';
+        status.textContent = 'Status: Viewing Websites';
+      } else {
+        home.style.display = 'block';
+        websites.style.display = 'none';
+        status.textContent = 'Status: Active';
+      }
+    }
+  </script>
 </body>
 
 </html>
